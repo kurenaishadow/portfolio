@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurenaishadow | Programmer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Share Tech Mono', monospace;
+      background: #000;
+      color: #00ff88;
+      margin: 0;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    /* Background overlay (dim effect) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7); /* 70% opacity */
+      z-index: -1;
+    }
+
+    /* Matrix background */
+    #matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+
+    /* Floating particles */
+    .particle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: #00ff88;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: float 10s infinite linear;
+      z-index: -1;
+    }
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    /* Content wrapper */
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* Center Hello World */
+    .typing-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Typing */
+    .typing {
+      font-size: 3rem;
+      text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #00ff88;
+      width: 0;
+      margin-bottom: 20px;
+      animation: typing 3s steps(20, end) forwards, blink 0.7s step-end infinite;
+    }
+    @keyframes typing { from { width: 0 } to { width: 18ch } }
+    @keyframes blink { 50% { border-color: transparent } }
+
+    /* Fade-in */
+    h2, p, .projects, .skills, .terminal, footer {
+      opacity: 0; transform: translateY(20px);
+      animation: fadeIn 1s ease forwards;
+    }
+    h2 { animation-delay: 3.2s; }
+    p { animation-delay: 3.5s; }
+    .projects { animation-delay: 4s; }
+    .skills { animation-delay: 4.3s; }
+    .terminal { animation-delay: 4.6s; }
+    footer { animation-delay: 5s; }
+
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+    h2 { color: #00ffaa; margin: 15px 0; }
+
+    /* Projects */
+    .projects {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(0, 255, 136, 0.05);
+      border: 1px solid #00ff88;
+      border-radius: 8px;
+      padding: 20px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00ff88;
+    }
+    .glitch:hover {
+      animation: glitch 0.4s infinite;
+    }
+    @keyframes glitch {
+      0% { text-shadow: 2px 0 red, -2px 0 blue; }
+      50% { text-shadow: -2px 0 red, 2px 0 blue; }
+      100% { text-shadow: 2px 0 red, -2px 0 blue; }
+    }
+
+    /* Skills */
+    .skills { margin: 40px 0; text-align: left; }
+    .skill {
+      margin: 10px 0;
+      color: #00ffcc;
+    }
+    .bar {
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid #00ff88;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 14px;
+      width: 0;
+      background: #00ff88;
+      box-shadow: 0 0 10px #00ff88;
+      animation: load 2s forwards;
+    }
+    @keyframes load { to { width: var(--level); } }
+
+    /* Terminal contact */
+    .terminal {
+      margin-top: 40px;
+      text-align: left;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid #00ff88;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .prompt { color: #00ffcc; }
+    .output { color: #0f0; }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .modal-content {
+      background: #111;
+      border: 1px solid #00ff88;
+      padding: 20px;
+      border-radius: 8px;
+      color: #00ffcc;
+      max-width: 500px;
+      text-align: left;
+      animation: fadeIn 0.5s forwards;
+    }
+    .close {
+      float: right;
+      cursor: pointer;
+      color: #ff4444;
+    }
+
+    footer { margin-top: 50px; font-size: 0.9rem; color: #008866; }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div id="particles"></div>
+
+  <div class="content">
+    <div class="typing-container">
+      <h1 class="typing">&lt;Hello World/&gt;</h1>
+    </div>
+
+    <h2>I’m Kurenaishadow — Programmer & Builder</h2>
+    <p>
+      Passionate about turning ideas into reality through code.<br>
+      Skilled in building applications, solving problems, and exploring technology.<br>
+      Welcome to my portfolio.
+    </p>
+
+    <!-- Projects -->
+    <section class="projects">
+      <div class="card" onclick="openModal('income')">
+        <h3 class="glitch">💰 Income Tracker</h3>
+        <p>A simple tool to manage income and expenses.</p>
+      </div>
+      <div class="card" onclick="openModal('boombet')">
+        <h3 class="glitch">🎲 Boombet88</h3>
+        <p>Live Casino and Cockfight project.</p>
+      </div>
+      <div class="card" onclick="openModal('slasher')">
+        <h3 class="glitch">⚔️ Slasherbet</h3>
+        <p>Live Casino and Cockfight project.</p>
+      </div>
+      <div class="card" onclick="openModal('samplegui')">
+        <h3 class="glitch">📂 SampleGUI</h3>
+        <p>Templates of Projects.</p>
+      </div>
+      <div class="card" onclick="openModal('future')">
+        <h3 class="glitch">🌐 Future Works</h3>
+        <p>More projects and experiments coming soon.</p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills">
+      <h2>Skills</h2>
+      <div class="skill">HTML & CSS
+        <div class="bar"><div class="bar-fill" style="--level:90%;"></div></div>
+      </div>
+      <div class="skill">JavaScript
+        <div class="bar"><div class="bar-fill" style="--level:80%;"></div></div>
+      </div>
+      <div class="skill">PHP & MySQL
+        <div class="bar"><div class="bar-fill" style="--level:85%;"></div></div>
+      </div>
+    </section>
+
+    <!-- Terminal Contact -->
+    <section class="terminal">
+      <div class="prompt">$ whoami</div>
+      <div class="output">Kurenaishadow — L</div>
+      <div class="prompt">$ contact --all</div>
+      <div class="output">
+        Telegram: <a href="https://t.me/Samplegui">@Samplegui</a><br>
+        GitHub: <a href="https://github.com/kurenaishadow" target="_blank">kurenaishadow</a><br>
+        Messenger: <a href="https://www.facebook.com/samplegui" target="_blank">samplegui</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Kurenaishadow | Built with 💻 & caffeine
+    </footer>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="modal-income">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('income')">&times;</span>
+      <h2>💰 Income Tracker</h2>
+      <p>Manage your income and expenses efficiently. Built with PHP & MySQL.</p>
+      <a href="https://github.com/kurenaishadow/incomeTracker" target="_blank">View Code →</a>
+    </div>
+  </div>
+  <div class="modal" id="modal-boombet">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('boombet')">&times;</span>
+      <h2>🎲 Boombet88</h2>
+      <p>Live Casino and Cockfight project.</p>
+      <a href="https://boombet88.live" target="_blank">Visit Site →</a>
+    </div>
+  </div>
+  <div class="modal" id="modal-slasher">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('slasher')">&times;</span>
+      <h2>⚔️ Slasherbet</h2>
+      <p>Live Casino and Cockfight project.</p>
+      <a href="https://slasherbet.com" target="_blank">Visit Site →</a>
+    </div>
+  </div>
+  <div class="modal" id="modal-samplegui">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('samplegui')">&times;</span>
+      <h2>📂 SampleGUI</h2>
+      <p>Templates of Projects.</p>
+      <a href="https://samplegui.com" target="_blank">Visit Site →</a>
+    </div>
+  </div>
+  <div class="modal" id="modal-future">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('future')">&times;</span>
+      <h2>🌐 Future Works</h2>
+      <p>Stay tuned for exciting new projects!</p>
+    </div>
+  </div>
+  <div class="modal" id="modal-secret">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('secret')">&times;</span>
+      <h2>🔓 Access Granted</h2>
+      <p>You found the hidden Easter Egg. Welcome, brother 👾</p>
+    </div>
+  </div>
+
+  <script>
+    /* Matrix Effect */
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.height = window.innerHeight; canvas.width = window.innerWidth;
+    const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&?'.split('');
+    const fontSize = 14; const columns = canvas.width / fontSize;
+    const drops = [];
+    for (let x = 0; x < columns; x++) drops[x] = 1;
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f0'; ctx.font = fontSize + 'px Share Tech Mono';
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 33);
+
+    /* Floating particles */
+    const particleContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * window.innerWidth + 'px';
+      particle.style.top = Math.random() * window.innerHeight + 'px';
+      particle.style.animationDuration = (5 + Math.random() * 10) + 's';
+      particleContainer.appendChild(particle);
+    }
+
+    /* Modals */
+    function openModal(id) {
+      document.getElementById('modal-' + id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById('modal-' + id).style.display = 'none';
+    }
+
+    /* Easter Egg CTRL+K */
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'k') {
+        e.preventDefault();
+        openModal('secret');
+      }
+    });
+  </script>
+</body>
+</html>
